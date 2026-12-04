@@ -34,7 +34,8 @@
         "react/jsx-max-depth": "off",
         "import/no-unassigned-import": "off",
         "eslint/max-lines-per-function": "off",
-        "typescript/prefer-readonly-parameter-types": "off"
+        "typescript/prefer-readonly-parameter-types": "off",
+        "typescript/strict-boolean-expressions": "off"
     },
     "ignorePatterns": [
         "dist",

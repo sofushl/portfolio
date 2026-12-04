@@ -128,6 +128,6 @@ async function submitForm(email: string, message: string, url: string): Promise<
 }
 
 function isValidEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
     return emailRegex.test(email);
 }
