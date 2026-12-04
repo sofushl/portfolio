@@ -14,11 +14,16 @@ export default function Projects() {
         searchParams.get("filter")
     )
 
-    const projects: Required<ItemProps>[] =
-        genProjectsData.concat(staticProjectsData);
+    const byName = new Map<string, ItemProps>();
+    const generated: ItemProps[] = genProjectsData;
+    const overrides: ItemProps[] = staticProjectsData;
+    for (const p of [...generated, ...overrides]) {
+        byName.set(p.name, { ...byName.get(p.name), ...p });
+    }
+    const projects = [...byName.values()];
     const seen = new Map<string, number>();
 
-    projects.flatMap(p => p.tags).forEach(tag => {
+    projects.flatMap(p => p.tags ?? []).forEach(tag => {
         const key = tag.toLowerCase();
         seen.set(key, (seen.get(key) ?? 0) + 1);
     });
@@ -36,7 +41,7 @@ export default function Projects() {
                 <div className='flex pb-4 px-10'> <div className='grow' /> <Dropdown display='Filter' values={uniqueTags}
                     onSelect={(param: string | null) => { setFilter(param); if (param) setSearchParams(`filter=${param}`); }} />
                 </div>
-                <GridView items={projects.filter(p => (filter === null) || p.tags.includes(filter))} />
+                <GridView items={projects.filter(p => (filter === null) || p.tags?.includes(filter))} />
             </div>
         </div>
     )

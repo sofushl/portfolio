@@ -12,7 +12,7 @@
             "javascript",
             "collaborative"
         ],
-        "rank": 100
+        "rank": 65
     },
     {
         "name": "Artifactory Firmware client",
@@ -31,6 +31,14 @@
             "typescript",
             "nordicsemiconductor"
         ],
-        "rank": 10
+        "rank": 15
+    },
+    {
+        "name": "aoc2026",
+        "rank": 70
+    },
+    {
+        "name": "Python-collection",
+        "rank": 40
     }
 ]

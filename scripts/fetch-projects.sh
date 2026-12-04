@@ -18,7 +18,7 @@ gh api --paginate "users/sofushl/repos?visibility=public&affiliation=owner&per_p
         rank: (
           (pow(0.5; (now - (.pushed_at | fromdateiso8601)) / 86400 / 365)) as $recent
           | ((.size + 1 | log) / $max) as $size
-          | 100 * (0.6 * $recent + 0.4 * $size) | round
+          | 100 * (0.5 * $recent + 0.5 * $size) | round
         )
       })
   ' > assets/generated/projects.json
