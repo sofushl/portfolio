@@ -8,6 +8,8 @@
         "gen": "./scripts/fetch-projects.sh",
         "build": "tsc && vite build",
         "lint": "oxlint --type-aware --import-plugin --react-plugin -c .oxlintrc.json .",
+        "format": "prettier --write src",
+        "format:check": "prettier --check src",
         "preview": "vite preview",
         "prepare": "husky"
     },
@@ -29,6 +31,7 @@
         "husky": "^9.1.7",
         "oxlint": "^1.96.0",
         "oxlint-tsgolint": "^7.0.2009",
+        "prettier": "^3.10.2",
         "typescript": "^7.0.2",
         "vite": "^8.4.1"
     },

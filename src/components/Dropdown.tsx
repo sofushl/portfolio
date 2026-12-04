@@ -1,17 +1,18 @@
-import { useCallback, useState } from "react"
+import { useCallback, useState } from "react";
 
 interface DropdownProps {
-    display: string
+    display: string;
     values: string[];
     onSelect: (value: string | null) => void;
-};
+}
 
 export default function Dropdown({ display, values, onSelect }: DropdownProps) {
-
     const [isOpen, setIsOpen] = useState(false);
     const [currentValue, setCurrentValue] = useState("none");
 
-    const toggleOpen = useCallback(() => { setIsOpen(prev => !prev); }, []);
+    const toggleOpen = useCallback(() => {
+        setIsOpen((prev) => !prev);
+    }, []);
 
     const selectNone = useCallback(() => {
         setCurrentValue("");
@@ -19,15 +20,18 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
         setIsOpen(false);
     }, [onSelect]);
 
-    const selectItem = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
-        const v = e.currentTarget.value;
-        setCurrentValue(v);
-        onSelect(v);
-        setIsOpen(false);
-    }, [onSelect]);
+    const selectItem = useCallback(
+        (e: React.MouseEvent<HTMLButtonElement>) => {
+            const v = e.currentTarget.value;
+            setCurrentValue(v);
+            onSelect(v);
+            setIsOpen(false);
+        },
+        [onSelect],
+    );
 
     return (
-        <div className="flex-col relative text-black" >
+        <div className="flex-col relative text-black">
             <div className="flex-row">
                 <div className="grow" />
                 <button
@@ -36,7 +40,6 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
                 >
                     {values.includes(currentValue) ? currentValue : display}
                 </button>
-
             </div>
 
             {isOpen && (
@@ -60,5 +63,5 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
                 </div>
             )}
         </div>
-    )
+    );
 }

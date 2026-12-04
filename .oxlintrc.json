@@ -37,8 +37,5 @@
         "typescript/prefer-readonly-parameter-types": "off",
         "typescript/strict-boolean-expressions": "off"
     },
-    "ignorePatterns": [
-        "dist",
-        "node_modules"
-    ]
+    "ignorePatterns": ["dist", "node_modules"]
 }

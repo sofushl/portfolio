@@ -5,7 +5,7 @@ export interface ButtonProps {
     style?: string;
     className?: string;
     active?: () => boolean;
-};
+}
 
 const noop = (): void => undefined;
 const alwaysActive = (): boolean => true;
@@ -18,7 +18,7 @@ export default function Button({
     className = "",
     active = alwaysActive,
 }: ButtonProps) {
-    const disabled = !active()
+    const disabled = !active();
 
     return (
         <div className="block flex-col">
@@ -39,8 +39,8 @@ export default function Button({
                     })()}`}
                 >
                     {text}
-                </button >
+                </button>
             </div>
-        </div >
+        </div>
     );
 }
