@@ -23,7 +23,7 @@ export default function ContactForm({ url }: ContactFormProps) {
             setStatus('success');
         } catch (err) {
             setStatus('typing');
-            setError(err as Error);
+            setError(err instanceof Error ? err : new Error(String(err)));
         }
     }
 
@@ -37,7 +37,7 @@ export default function ContactForm({ url }: ContactFormProps) {
 
 
     useEffect(() => {
-        if (status !== 'success') return;
+        if (status !== 'success') return undefined;
         const timer = setTimeout(() => {
             setStatus('typing');
         }, 5000);
