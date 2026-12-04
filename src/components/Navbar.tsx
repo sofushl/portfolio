@@ -3,7 +3,7 @@ import LinkEl from "./LinkEl";
 interface LinkProps {
     text: string;
     href: string;
-    newtab?: boolean;
+    newtab?: boolean | undefined;
 }
 
 interface NavProps {

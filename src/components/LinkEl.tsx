@@ -2,8 +2,8 @@ export interface LinkElProps {
     text: string;
     href: string;
     className?: string;
-    newtab?: boolean;
-    button?: boolean;
+    newtab?: boolean | undefined;
+    button?: boolean | undefined;
 };
 
 export default function LinkEl({

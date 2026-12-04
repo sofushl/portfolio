@@ -37,13 +37,12 @@ export default function ContactForm({ url }: ContactFormProps) {
 
 
     useEffect(() => {
-        if (status === 'success') {
-            const timer = setTimeout(() => {
-                setStatus('typing');
-            }, 5000);
+        if (status !== 'success') return;
+        const timer = setTimeout(() => {
+            setStatus('typing');
+        }, 5000);
 
-            return () => { clearTimeout(timer); };
-        }
+        return () => { clearTimeout(timer); };
     }, [status]);
 
     return (

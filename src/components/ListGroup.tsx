@@ -2,7 +2,7 @@ import LinkEl, { type LinkElProps } from "./LinkEl";
 
 export interface ListGroupProps {
     items: LinkElProps[];
-    heading?: string;
+    heading?: string | undefined;
     listClass?: string;
     className?: string;
 }
