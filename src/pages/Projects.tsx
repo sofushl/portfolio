@@ -2,9 +2,27 @@ import GridView, { type ItemProps } from '../components/GridView.tsx';
 import Hero from '../components/Hero.tsx';
 import staticProjectsData from "../../assets/projects.json";
 import genProjectsData from "../../assets/generated/projects.json";
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Dropdown from '../components/Dropdown.tsx';
 import { useSearchParams } from 'react-router-dom';
+
+const byName = new Map<string, ItemProps>();
+const generated: ItemProps[] = genProjectsData;
+const overrides: ItemProps[] = staticProjectsData;
+for (const p of [...generated, ...overrides]) {
+    byName.set(p.name, { ...byName.get(p.name), ...p });
+}
+const projects = [...byName.values()];
+
+const seen = new Map<string, number>();
+projects.flatMap(p => p.tags ?? []).forEach(tag => {
+    const key = tag.toLowerCase();
+    seen.set(key, (seen.get(key) ?? 0) + 1);
+});
+
+const uniqueTags = [...seen.keys()].sort((a, b) => a.length - b.length).sort(
+    (a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0)
+);
 
 export default function Projects() {
 
@@ -14,22 +32,14 @@ export default function Projects() {
         searchParams.get("filter")
     )
 
-    const byName = new Map<string, ItemProps>();
-    const generated: ItemProps[] = genProjectsData;
-    const overrides: ItemProps[] = staticProjectsData;
-    for (const p of [...generated, ...overrides]) {
-        byName.set(p.name, { ...byName.get(p.name), ...p });
-    }
-    const projects = [...byName.values()];
-    const seen = new Map<string, number>();
+    const handleSelect = useCallback((param: string | null) => {
+        setFilter(param);
+        if (param) setSearchParams(`filter=${param}`);
+    }, [setSearchParams]);
 
-    projects.flatMap(p => p.tags ?? []).forEach(tag => {
-        const key = tag.toLowerCase();
-        seen.set(key, (seen.get(key) ?? 0) + 1);
-    });
-
-    const uniqueTags = [...seen.keys()].sort((a, b) => a.length - b.length).sort(
-        (a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0)
+    const filtered = useMemo(
+        () => projects.filter(p => (filter === null) || p.tags?.includes(filter)),
+        [filter]
     );
 
     return (
@@ -39,9 +49,9 @@ export default function Projects() {
             </div>
             <div className='flex-1'>
                 <div className='flex pb-4 px-10'> <div className='grow' /> <Dropdown display='Filter' values={uniqueTags}
-                    onSelect={(param: string | null) => { setFilter(param); if (param) setSearchParams(`filter=${param}`); }} />
+                    onSelect={handleSelect} />
                 </div>
-                <GridView items={projects.filter(p => (filter === null) || p.tags?.includes(filter))} />
+                <GridView items={filtered} />
             </div>
         </div>
     )

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Button from '../components/Button';
 
 type Status = 'typing' | 'submitting' | 'success';
@@ -15,7 +15,7 @@ export default function ContactForm({ url }: ContactFormProps) {
 
 
 
-    async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    const handleSubmit = useCallback(async (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setStatus('submitting');
         try {
@@ -25,15 +25,24 @@ export default function ContactForm({ url }: ContactFormProps) {
             setStatus('typing');
             setError(err instanceof Error ? err : new Error(String(err)));
         }
-    }
+    }, [email, message, url]);
 
-    function handleTextAreaChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
+    const handleFormSubmit = useCallback((e: React.SubmitEvent<HTMLFormElement>) => {
+        void handleSubmit(e);
+    }, [handleSubmit]);
+
+    const handleTextAreaChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
         setMessage(e.target.value);
-    }
+    }, []);
 
-    function handleInputChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         setEmail(e.target.value);
-    }
+    }, []);
+
+    const isSubmittable = useCallback(
+        () => !(message.length === 0 || status === 'submitting'),
+        [message, status]
+    );
 
 
     useEffect(() => {
@@ -48,7 +57,7 @@ export default function ContactForm({ url }: ContactFormProps) {
     return (
         <div>
             <h2 className="text-xl font-bold" id='contact'>Contact me</h2>
-            <form className='flex flex-col gap-5 py-5' onSubmit={(e) => { void handleSubmit(e); }}>
+            <form className='flex flex-col gap-5 py-5' onSubmit={handleFormSubmit}>
                 <div className='flex flex-row grow w-full'>
 
                     <div className='bg-indigo-400 rounded-l-lg p-3' />
@@ -76,7 +85,7 @@ export default function ContactForm({ url }: ContactFormProps) {
                 <div className='flex flex-row'  >
                     <Button
                         text='Submit'
-                        active={() => { return !(message.length === 0 || status === 'submitting') }}
+                        active={isSubmittable}
                         type='submit'
                     />
                     <div className="px-10">

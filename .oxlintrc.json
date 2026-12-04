@@ -32,7 +32,9 @@
         "react/only-export-components": "error",
         "react/react-in-jsx-scope": "off",
         "react/jsx-max-depth": "off",
-        "import/no-unassigned-import": "off"
+        "import/no-unassigned-import": "off",
+        "eslint/max-lines-per-function": "off",
+        "typescript/prefer-readonly-parameter-types": "off"
     },
     "ignorePatterns": [
         "dist",

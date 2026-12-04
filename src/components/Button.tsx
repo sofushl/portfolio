@@ -7,13 +7,16 @@ export interface ButtonProps {
     active?: () => boolean;
 };
 
+const noop = (): void => undefined;
+const alwaysActive = (): boolean => true;
+
 export default function Button({
     text,
-    onClick = () => null,
+    onClick = noop,
     type = "button",
     style = "primary",
     className = "",
-    active = () => true,
+    active = alwaysActive,
 }: ButtonProps) {
     const disabled = !active()
 

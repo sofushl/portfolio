@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
 interface DropdownProps {
     display: string
@@ -11,12 +11,27 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [currentValue, setCurrentValue] = useState("none");
 
+    const toggleOpen = useCallback(() => { setIsOpen(prev => !prev); }, []);
+
+    const selectNone = useCallback(() => {
+        setCurrentValue("");
+        onSelect(null);
+        setIsOpen(false);
+    }, [onSelect]);
+
+    const selectItem = useCallback((e: React.MouseEvent<HTMLButtonElement>) => {
+        const v = e.currentTarget.value;
+        setCurrentValue(v);
+        onSelect(v);
+        setIsOpen(false);
+    }, [onSelect]);
+
     return (
         <div className="flex-col relative text-black" >
             <div className="flex-row">
                 <div className="grow" />
                 <button
-                    onClick={() => { setIsOpen(prev => !prev); }}
+                    onClick={toggleOpen}
                     className="rounded-lg cursor-pointer  hover:bg-blue-200 bg-blue-100 dark:bg-indigo-500 dark:hover:bg-indigo-400 border-black px-4 py-2"
                 >
                     {values.includes(currentValue) ? currentValue : display}
@@ -27,7 +42,7 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
             {isOpen && (
                 <div className="absolute overflow-auto text-left mt-1 max-h-100 right-0 flex-col rounded-lg bg-blue-100 dark:bg-indigo-500 border-black shadow-lg">
                     <button
-                        onClick={() => { setCurrentValue(""); onSelect(null); setIsOpen(false); }}
+                        onClick={selectNone}
                         className="block rounded-lg  w-full px-4 py-2 hover:bg-blue-200 dark:hover:bg-indigo-400 "
                     >
                         none
@@ -35,7 +50,8 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
                     {values.map((v) => (
                         <button
                             key={v}
-                            onClick={() => { setCurrentValue(v); onSelect(v); setIsOpen(false); }}
+                            value={v}
+                            onClick={selectItem}
                             className="block rounded-lg w-full px-4 py-2 hover:bg-blue-200 dark:hover:bg-indigo-400"
                         >
                             {v}
@@ -46,4 +62,3 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
         </div>
     )
 }
-
