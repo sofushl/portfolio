@@ -7,23 +7,26 @@
         "dev": "vite",
         "gen": "./scripts/fetch-projects.sh",
         "build": "tsc && vite build",
-        "lint": "eslint .",
+        "lint": "oxlint --type-aware --import-plugin --react-plugin -c .oxlintrc.json .",
         "preview": "vite preview"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.5",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-router-dom": "^7.18.5",
+        "react-router-dom": "^7.18.7",
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
-        "@types/node": "^26.6.6",
-        "@types/react": "^19.3.0",
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.3.0",
-        "globals": "^17.14.0",
-        "typescript": "~7.0.2",
-        "vite": "^8.3.8"
+        "@vitejs/plugin-react": "^6.3.1",
+        "globals": "^17.15.0",
+        "oxlint": "^1.96.0",
+        "oxlint-tsgolint": "^7.0.2009",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1"
     }
 }
