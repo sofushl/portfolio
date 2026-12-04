@@ -8,7 +8,7 @@ mkdir -p assets/generated
 gh api --paginate "users/sofushl/repos?visibility=public&affiliation=owner&per_page=100" \
   | jq -s '
     add
-    | map(select((.archived | not) and (.name | IN("sofushl", "dotfiles") | not)))
+    | map(select((.archived | not) and (.name != "sofushl")))
     | (map(.size) | max + 1 | log) as $max
     | map({
         name,
