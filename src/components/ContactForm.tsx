@@ -38,64 +38,89 @@ async function submitForm(
     }
 }
 
+function useContactSubmit({
+    email,
+    message,
+    url,
+    setStatus,
+    setError,
+}: {
+    email: string;
+    message: string;
+    url: string;
+    setStatus: (status: Status) => void;
+    setError: (error: Error | null) => void;
+}): (e: React.SubmitEvent<HTMLFormElement>) => void {
+    const handleSubmit = useCallback(
+        async (e: React.SubmitEvent<HTMLFormElement>) => {
+            e.preventDefault();
+            setStatus("submitting");
+            try {
+                await submitForm(email, message, url);
+                setStatus("success");
+            } catch (error_) {
+                setStatus("typing");
+                setError(
+                    error_ instanceof Error
+                        ? error_
+                        : new Error(String(error_)),
+                );
+            }
+        },
+        [email, message, url, setStatus, setError],
+    );
+
+    return useCallback(
+        (e: React.SubmitEvent<HTMLFormElement>) => {
+            void handleSubmit(e);
+        },
+        [handleSubmit],
+    );
+}
+
 export default function ContactForm({
     url,
 }: ContactFormProps): React.JSX.Element {
-    const [email, setEmail] = useState<string>(""),
-        [message, setMessage] = useState<string>(""),
-        [error, setError] = useState<Error | null>(null),
-        [status, setStatus] = useState<Status>("typing"),
-        handleSubmit = useCallback(
-            async (e: React.SubmitEvent<HTMLFormElement>) => {
-                e.preventDefault();
-                setStatus("submitting");
-                try {
-                    await submitForm(email, message, url);
-                    setStatus("success");
-                } catch (error_) {
-                    setStatus("typing");
-                    setError(
-                        error_ instanceof Error
-                            ? error_
-                            : new Error(String(error_)),
-                    );
-                }
-            },
-            [email, message, url, setStatus, setError],
-        ),
-        handleFormSubmit = useCallback(
-            (e: React.SubmitEvent<HTMLFormElement>) => {
-                void handleSubmit(e);
-            },
-            [handleSubmit],
-        ),
-        handleTextAreaChange = useCallback(
-            (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-                setMessage(e.target.value);
-            },
-            [setMessage],
-        ),
-        handleInputChange = useCallback(
-            (e: React.ChangeEvent<HTMLInputElement>) => {
-                setEmail(e.target.value);
-            },
-            [setEmail],
-        ),
-        isSubmittable = useCallback(
-            () => !(message.length === 0 || status === "submitting"),
-            [message, status],
-        );
+    const [email, setEmail] = useState<string>("");
+    const [message, setMessage] = useState<string>("");
+    const [error, setError] = useState<Error | null>(null);
+    const [status, setStatus] = useState<Status>("typing");
+    const handleFormSubmit = useContactSubmit({
+        email,
+        message,
+        url,
+        setStatus,
+        setError,
+    });
+    const handleTextAreaChange = useCallback(
+        (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+            setMessage(e.target.value);
+        },
+        [setMessage],
+    );
+    const handleInputChange = useCallback(
+        (e: React.ChangeEvent<HTMLInputElement>) => {
+            setEmail(e.target.value);
+        },
+        [setEmail],
+    );
+    const isSubmittable = useCallback(
+        () => !(message.length === 0 || status === "submitting"),
+        [message, status],
+    );
 
     useEffect(() => {
-        if (status !== "success") {
-            return undefined;
-        }
-        const timer = setTimeout(() => {
-            setStatus("typing");
-        }, 5000);
+        const timer =
+            status === "success"
+                ? setTimeout(() => {
+                      setStatus("typing");
+                  }, 5000)
+                : null;
 
         return (): void => {
-            clearTimeout(timer);
+            if (timer !== null) {
+                clearTimeout(timer);
+            }
         };
     }, [status, setStatus]);
 

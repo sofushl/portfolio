@@ -23,13 +23,14 @@ export default function Footer({
                     className={`max-w-6xl mx-auto p-5 grid grid-cols-2 md:grid-cols-${String(Math.min(lists.length + 1, 4))} lg:grid-cols-${String(Math.min(lists.length + 1, 6))} gap-20`}
                 >
                     <div>
-                        <LinkEl
-                            text="About"
-                            href="/about"
-                            className="font-semibold mb-3"
-                            button={false}
-                            newtab={false}
-                        />
+                        <div className="font-semibold mb-3">
+                            <LinkEl
+                                text="About"
+                                href="/about"
+                                button={false}
+                                newtab={false}
+                            />
+                        </div>
                         <p className="text-xs text-slate-600 dark:text-slate-400 whitespace-break-spaces">
                             {about}
                         </p>

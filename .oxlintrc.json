@@ -36,7 +36,7 @@
         "react/exhaustive-deps": "error",
         "react/only-export-components": "warn",
         "eslint/sort-imports": "off",
-        "react/preserve-manual-memoization": "warn",
+        "react/preserve-manual-memoization": "off",
         "eslint/no-duplicate-imports": "off",
         "react/jsx-filename-extension": "off",
         "unicorn/no-array-sort": "off",
@@ -63,7 +63,15 @@
         "unicorn/no-array-for-each": "off",
         "oxc/no-rest-spread-properties": "off",
         "oxc/no-optional-chaining": "off",
-        "import/no-unassigned-import": "off"
+        "import/no-unassigned-import": "off",
+        "react/button-has-type": "off",
+        "eslint/one-var": [
+            "warn",
+            "never"
+        ],
+        "unicorn/no-null": "off",
+        "eslint/no-void": "off",
+        "eslint/no-undefined": "off"
     },
     "ignorePatterns": [
         "dist",

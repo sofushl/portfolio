@@ -6,82 +6,82 @@ import Projects from "./pages/Projects.tsx";
 import Footer from "./components/Footer.tsx";
 
 const navLeft = [
-        {
-            href: "/",
-            newtab: false,
-            text: "Home",
-        },
-        {
-            href: "/projects",
-            newtab: false,
-            text: "Projects",
-        },
-        {
-            href: "/about",
-            newtab: false,
-            text: "About",
-        },
-    ],
-    navCenter: never[] = [],
-    navRight = [
-        {
-            href: "https://github.com/sofushl",
-            text: "github",
-        },
-    ],
-    footerAbout = `Sofus H. Lind
-MSc Computer Science, NTNU Trondheim`,
-    footerLists = [
-        {
-            heading: "Connect",
-            items: [
-                {
-                    button: false,
-                    href: "/about#contact",
-                    newtab: false,
-                    text: "Contact",
-                },
-                {
-                    button: false,
-                    href: "https://github.com/sofushl",
-                    newtab: true,
-                    text: "Github",
-                },
-                {
-                    button: false,
-                    href: "https://linkedin.com/sofuslind",
-                    newtab: true,
-                    text: "Linkedin",
-                },
-            ],
-        },
-        {
-            heading: "AbaCord",
-            items: [
-                {
-                    button: false,
-                    href: "https://abakus.no/interest-groups/279",
-                    newtab: true,
-                    text: "Abakus",
-                },
-                {
-                    button: false,
-                    href: "https://github.com/AbaCord",
-                    newtab: true,
-                    text: "Github",
-                },
-                {
-                    button: false,
-                    href: "https://discord.gg/SdnuAUS63K",
-                    newtab: true,
-                    text: "Discord",
-                },
-            ],
-        },
-    ],
-    homeElement = <Home />,
-    projectsElement = <Projects />,
-    aboutElement = <About />;
+    {
+        href: "/",
+        newtab: false,
+        text: "Home",
+    },
+    {
+        href: "/projects",
+        newtab: false,
+        text: "Projects",
+    },
+    {
+        href: "/about",
+        newtab: false,
+        text: "About",
+    },
+];
+const navCenter: never[] = [];
+const navRight = [
+    {
+        href: "https://github.com/sofushl",
+        text: "github",
+    },
+];
+const footerAbout = `Sofus H. Lind
+MSc Computer Science, NTNU Trondheim`;
+const footerLists = [
+    {
+        heading: "Connect",
+        items: [
+            {
+                button: false,
+                href: "/about#contact",
+                newtab: false,
+                text: "Contact",
+            },
+            {
+                button: false,
+                href: "https://github.com/sofushl",
+                newtab: true,
+                text: "Github",
+            },
+            {
+                button: false,
+                href: "https://linkedin.com/sofuslind",
+                newtab: true,
+                text: "Linkedin",
+            },
+        ],
+    },
+    {
+        heading: "AbaCord",
+        items: [
+            {
+                button: false,
+                href: "https://abakus.no/interest-groups/279",
+                newtab: true,
+                text: "Abakus",
+            },
+            {
+                button: false,
+                href: "https://github.com/AbaCord",
+                newtab: true,
+                text: "Github",
+            },
+            {
+                button: false,
+                href: "https://discord.gg/SdnuAUS63K",
+                newtab: true,
+                text: "Discord",
+            },
+        ],
+    },
+];
+const homeElement = <Home />;
+const projectsElement = <Projects />;
+const aboutElement = <About />;
 
 export default function App(): React.JSX.Element {
     return (

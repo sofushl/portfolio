@@ -7,14 +7,14 @@ import { useCallback, useMemo, useState } from "react";
 import Dropdown from "../components/Dropdown.tsx";
 import { useSearchParams } from "react-router-dom";
 
-const byName = new Map<string, ItemProps>(),
-    generated: ItemProps[] = genProjectsData,
-    overrides: ItemProps[] = staticProjectsData;
+const byName = new Map<string, ItemProps>();
+const generated: ItemProps[] = genProjectsData;
+const overrides: ItemProps[] = staticProjectsData;
 for (const p of [...generated, ...overrides]) {
     byName.set(p.name, { ...byName.get(p.name), ...p });
 }
-const projects = [...byName.values()],
-    seen = new Map<string, number>();
+const projects = [...byName.values()];
+const seen = new Map<string, number>();
 projects
     .flatMap((p) => p.tags ?? [])
     .forEach((tag) => {
@@ -34,26 +34,24 @@ const uniqueTags = [...seen.keys()]
     .sort((a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0));
 
 export default function Projects(): React.JSX.Element {
-    const [searchParams, setSearchParams] = useSearchParams(),
-        [filter, setFilter] = useState<string | null>(
-            searchParams.get("filter"),
-        ),
-        handleSelect = useCallback(
-            (param: string | null) => {
-                setFilter(param);
-                if (param) {
-                    setSearchParams(`filter=${param}`);
-                }
-            },
-            [setSearchParams, setFilter],
-        ),
-        filtered = useMemo(
-            () =>
-                projects.filter(
-                    (p) => filter === null || p.tags?.includes(filter),
-                ),
-            [filter],
-        );
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [filter, setFilter] = useState<string | null>(
+        searchParams.get("filter"),
+    );
+    const handleSelect = useCallback(
+        (param: string | null) => {
+            setFilter(param);
+            if (param) {
+                setSearchParams(`filter=${param}`);
+            }
+        },
+        [setSearchParams, setFilter],
+    );
+    const filtered = useMemo(
+        () =>
+            projects.filter((p) => filter === null || p.tags?.includes(filter)),
+        [filter],
+    );
 
     return (
         <div className="flex flex-col ">

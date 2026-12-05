@@ -11,25 +11,25 @@ export default function Dropdown({
     values,
     onSelect,
 }: DropdownProps): React.JSX.Element {
-    const [isOpen, setIsOpen] = useState(false),
-        [currentValue, setCurrentValue] = useState("none"),
-        toggleOpen = useCallback(() => {
-            setIsOpen((prev) => !prev);
-        }, []),
-        selectNone = useCallback(() => {
-            setCurrentValue("");
-            onSelect(null);
+    const [isOpen, setIsOpen] = useState(false);
+    const [currentValue, setCurrentValue] = useState("none");
+    const toggleOpen = useCallback(() => {
+        setIsOpen((prev) => !prev);
+    }, []);
+    const selectNone = useCallback(() => {
+        setCurrentValue("");
+        onSelect(null);
+        setIsOpen(false);
+    }, [onSelect]);
+    const selectItem = useCallback(
+        (e: React.MouseEvent<HTMLButtonElement>) => {
+            const v = e.currentTarget.value;
+            setCurrentValue(v);
+            onSelect(v);
             setIsOpen(false);
-        }, [onSelect]),
-        selectItem = useCallback(
-            (e: React.MouseEvent<HTMLButtonElement>) => {
-                const v = e.currentTarget.value;
-                setCurrentValue(v);
-                onSelect(v);
-                setIsOpen(false);
-            },
-            [onSelect],
-        );
+        },
+        [onSelect],
+    );
 
     return (
         <div className="flex-col relative text-black">

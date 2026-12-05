@@ -1,10 +1,5 @@
-import LinkEl from "./LinkEl";
-
-interface LinkProps {
-    text: string;
-    href: string;
-    newtab?: boolean | undefined;
-}
+import NavPart from "./NavPart";
+import type { LinkProps } from "./NavPart";
 
 interface NavProps {
     left: LinkProps[];
@@ -12,14 +7,6 @@ interface NavProps {
     center: LinkProps[];
 
     right: LinkProps[];
-}
-
-function NavPart({ text, href, newtab }: LinkProps): React.JSX.Element {
-    return (
-        <div className="p-2">
-            <LinkEl text={text} href={href} newtab={newtab} button={false} />
-        </div>
-    );
 }
 
 export default function Navbar({
