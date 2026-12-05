@@ -1,5 +1,6 @@
 import LinkEl from "./LinkEl";
-import ListGroup, { type ListGroupProps } from "./ListGroup";
+import ListGroup from "./ListGroup";
+import type { ListGroupProps } from "./ListGroup";
 
 interface FooterProps {
     name: string;

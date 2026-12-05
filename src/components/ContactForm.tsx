@@ -8,54 +8,55 @@ interface ContactFormProps {
 }
 
 export default function ContactForm({ url }: ContactFormProps) {
-    const [email, setEmail] = useState<string>("");
-    const [message, setMessage] = useState<string>("");
-    const [error, setError] = useState<Error | null>(null);
-    const [status, setStatus] = useState<Status>("typing");
-
-    const handleSubmit = useCallback(
-        async (e: React.SubmitEvent<HTMLFormElement>) => {
-            e.preventDefault();
-            setStatus("submitting");
-            try {
-                await submitForm(email, message, url);
-                setStatus("success");
-            } catch (err) {
-                setStatus("typing");
-                setError(err instanceof Error ? err : new Error(String(err)));
-            }
-        },
-        [email, message, url],
-    );
-
-    const handleFormSubmit = useCallback(
-        (e: React.SubmitEvent<HTMLFormElement>) => {
-            void handleSubmit(e);
-        },
-        [handleSubmit],
-    );
-
-    const handleTextAreaChange = useCallback(
-        (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-            setMessage(e.target.value);
-        },
-        [],
-    );
-
-    const handleInputChange = useCallback(
-        (e: React.ChangeEvent<HTMLInputElement>) => {
-            setEmail(e.target.value);
-        },
-        [],
-    );
-
-    const isSubmittable = useCallback(
-        () => !(message.length === 0 || status === "submitting"),
-        [message, status],
-    );
+    const [email, setEmail] = useState<string>(""),
+        [message, setMessage] = useState<string>(""),
+        [error, setError] = useState<Error | null>(null),
+        [status, setStatus] = useState<Status>("typing"),
+        handleSubmit = useCallback(
+            async (e: React.SubmitEvent<HTMLFormElement>) => {
+                e.preventDefault();
+                setStatus("submitting");
+                try {
+                    await submitForm(email, message, url);
+                    setStatus("success");
+                } catch (error_) {
+                    setStatus("typing");
+                    setError(
+                        error_ instanceof Error
+                            ? error_
+                            : new Error(String(error_)),
+                    );
+                }
+            },
+            [email, message, url, setStatus, setError],
+        ),
+        handleFormSubmit = useCallback(
+            (e: React.SubmitEvent<HTMLFormElement>) => {
+                void handleSubmit(e);
+            },
+            [handleSubmit],
+        ),
+        handleTextAreaChange = useCallback(
+            (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+                setMessage(e.target.value);
+            },
+            [setMessage],
+        ),
+        handleInputChange = useCallback(
+            (e: React.ChangeEvent<HTMLInputElement>) => {
+                setEmail(e.target.value);
+            },
+            [setEmail],
+        ),
+        isSubmittable = useCallback(
+            () => !(message.length === 0 || status === "submitting"),
+            [message, status],
+        );
 
     useEffect(() => {
-        if (status !== "success") return undefined;
+        if (status !== "success") {
+            return undefined;
+        }
         const timer = setTimeout(() => {
             setStatus("typing");
         }, 5000);
@@ -63,7 +64,7 @@ export default function ContactForm({ url }: ContactFormProps) {
         return () => {
             clearTimeout(timer);
         };
-    }, [status]);
+    }, [status, setStatus]);
 
     return (
         <div>
@@ -124,15 +125,15 @@ async function submitForm(
     }
 
     const response = await fetch(url, {
-        method: "POST",
+        body: JSON.stringify({
+            email,
+            message,
+            subject: `Automatic message from ${email}`,
+        }),
         headers: {
             "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-            email: email,
-            subject: `Automatic message from ${email}`,
-            message: message,
-        }),
+        method: "POST",
     });
 
     if (!response.ok) {

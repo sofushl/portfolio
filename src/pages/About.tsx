@@ -1,10 +1,11 @@
-import Hero from "../components/Hero";
-import LinkEl from "../components/LinkEl";
+import type { ReactNode } from "react";
 import ContactForm from "../components/ContactForm";
 import GridView from "../components/GridView.tsx";
+import Hero from "../components/Hero";
+import LinkEl from "../components/LinkEl";
 import { skillsList } from "../lib/itemPropsLists.ts";
 
-export default function About() {
+export default function About(): ReactNode {
     return (
         <>
             <Hero
@@ -29,8 +30,8 @@ export default function About() {
                         <LinkEl
                             text="Email directly"
                             href="mailto:sofushl.proton.me"
-                            newtab={true}
-                            button={true}
+                            newtab
+                            button
                         />
                         <div />
                     </div>

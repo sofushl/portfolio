@@ -6,12 +6,13 @@
     "scripts": {
         "dev": "vite",
         "gen": "./scripts/fetch-projects.sh",
-        "build": "tsc && vite build",
+        "build": "tsrs --noEmit && vite build",
         "lint": "oxlint --type-aware --import-plugin --react-plugin -c .oxlintrc.json .",
-        "format": "prettier --write src",
-        "format:check": "prettier --check src",
+        "format": "oxfmt src",
+        "format:check": "oxfmt --check src",
         "preview": "vite preview",
-        "prepare": "husky"
+        "prepare": "husky",
+        "typecheck": "tsrs --noEmit"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.5",
@@ -29,10 +30,10 @@
         "@vitejs/plugin-react": "^6.3.1",
         "globals": "^17.15.0",
         "husky": "^9.1.7",
+        "oxfmt": "^0.81.0",
         "oxlint": "^1.96.0",
         "oxlint-tsgolint": "^7.0.2009",
-        "prettier": "^3.10.2",
-        "typescript": "^7.0.2",
+        "tsrs": "7.1.0-beta.tsrs9",
         "vite": "^8.4.1"
     },
     "commitlint": {

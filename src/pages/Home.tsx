@@ -1,28 +1,29 @@
 import Hero from "../components/Hero.tsx";
 import LinkEl from "../components/LinkEl.tsx";
-import GridView, { type ItemProps } from "../components/GridView.tsx";
+import GridView from "../components/GridView.tsx";
+import type { ItemProps } from "../components/GridView.tsx";
 
-import { skillsList, experienceList } from "../lib/itemPropsLists.ts";
+import { experienceList, skillsList } from "../lib/itemPropsLists.ts";
 
 const featuredProjects: ItemProps[] = [
     {
-        name: "Nixos",
+        buttons: [{ href: "https://github.com/sofushl/nixos", text: "Github" }],
         description: "My server and desktop config",
-        buttons: [{ text: "Github", href: "https://github.com/sofushl/nixos" }],
+        name: "Nixos",
     },
     {
-        name: "AbaCordium",
+        buttons: [
+            { href: "https://github.com/abacord/abacordium", text: "Github" },
+        ],
         description: "Collaborative discord bot project",
-        buttons: [
-            { text: "Github", href: "https://github.com/abacord/abacordium" },
-        ],
+        name: "AbaCordium",
     },
     {
-        name: "Portfolio page",
-        description: "Source code for this website",
         buttons: [
-            { text: "Github", href: "https://github.com/sofushl/portfolio" },
+            { href: "https://github.com/sofushl/portfolio", text: "Github" },
         ],
+        description: "Source code for this website",
+        name: "Portfolio page",
     },
 ];
 export default function Home() {

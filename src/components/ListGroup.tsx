@@ -1,4 +1,5 @@
-import LinkEl, { type LinkElProps } from "./LinkEl";
+import LinkEl from "./LinkEl";
+import type { LinkElProps } from "./LinkEl";
 
 export interface ListGroupProps {
     items: LinkElProps[];

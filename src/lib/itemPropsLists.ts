@@ -1,92 +1,92 @@
-import { type ItemProps } from "../components/GridView.tsx";
+import type { ItemProps } from "../components/GridView.tsx";
 
 export const skillsList: ItemProps[] = [
     {
-        name: "Typescript",
         buttons: [
             {
-                text: "Projects",
                 href: "/projects?filter=typescript",
                 newtab: false,
+                text: "Projects",
             },
         ],
+        name: "Typescript",
     },
     {
+        buttons: [
+            { href: "/projects?filter=java", newtab: false, text: "Projects" },
+        ],
         name: "Java",
-        buttons: [
-            { text: "Projects", href: "/projects?filter=java", newtab: false },
-        ],
     },
     {
+        buttons: [
+            { href: "/projects?filter=nix", newtab: false, text: "Projects" },
+        ],
         name: "Nix",
-        buttons: [
-            { text: "Projects", href: "/projects?filter=nix", newtab: false },
-        ],
     },
     {
-        name: "Javascript",
         buttons: [
             {
-                text: "Projects",
                 href: "/projects?filter=javascript",
                 newtab: false,
+                text: "Projects",
             },
         ],
+        name: "Javascript",
     },
     {
-        name: "Rust",
         buttons: [
-            { text: "Projects", href: "/projects?filter=rust", newtab: false },
+            { href: "/projects?filter=rust", newtab: false, text: "Projects" },
         ],
+        name: "Rust",
     },
     {
-        name: "Python",
         buttons: [
             {
-                text: "Projects",
                 href: "/projects?filter=python",
                 newtab: false,
+                text: "Projects",
             },
         ],
+        name: "Python",
     },
     {
+        buttons: [
+            { href: "/projects?filter=c", newtab: false, text: "Projects" },
+        ],
         name: "C",
-        buttons: [
-            { text: "Projects", href: "/projects?filter=c", newtab: false },
-        ],
     },
     {
-        name: "Go",
         buttons: [
-            { text: "Projects", href: "/projects?filter=go", newtab: false },
+            { href: "/projects?filter=go", newtab: false, text: "Projects" },
         ],
+        name: "Go",
     },
 ];
 
 export const experienceList: ItemProps[] = [
     {
-        name: "Nordic Semiconductors",
+        buttons: [
+            { href: "https://www.nordicsemi.com/About-us", text: "Website" },
+        ],
         description:
             "Frontend developer intern, Jun–Aug 2026; part-time since — building cloud-driven firmware and configuration delivery tools for nRF Connect for desktop",
-        buttons: [
-            { text: "Website", href: "https://www.nordicsemi.com/About-us" },
-        ],
+        name: "Nordic Semiconductors",
     },
     {
-        name: "Teknologiskolen Robot Camp, SDU",
+        buttons: [{ href: "https://www.teknologiskolen.dk/", text: "Website" }],
         description:
             "Assistant instructor 2024, 2025 — taught kids programming with Raspberry Pi Pico and MicroPython",
-        buttons: [{ text: "Website", href: "https://www.teknologiskolen.dk/" }],
+        name: "Teknologiskolen Robot Camp, SDU",
     },
     {
-        name: "Bølgeløypa Skolelaboratoriet, NTNU",
-        description:
-            "Instructor January 2026 — taught wave physics to high school students through hands-on lab activities",
         buttons: [
             {
-                text: "Website",
                 href: "https://www.ntnu.no/skolelab/bolgeloypa",
+                text: "Website",
             },
         ],
+        description:
+            "Instructor January 2026 — taught wave physics to high school students through hands-on lab activities",
+        name: "Bølgeløypa Skolelaboratoriet, NTNU",
     },
 ];

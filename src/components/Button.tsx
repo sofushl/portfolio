@@ -7,8 +7,8 @@ export interface ButtonProps {
     active?: () => boolean;
 }
 
-const noop = (): void => undefined;
-const alwaysActive = (): boolean => true;
+const noop = (): void => undefined,
+    alwaysActive = (): boolean => true;
 
 export default function Button({
     text,
@@ -31,10 +31,12 @@ export default function Button({
                     onClick={onClick}
                     className={`block p-2 rounded-lg cursor-pointer disabled:pointer-events-none disabled:opacity-60 ${className} ${(() => {
                         switch (style) {
-                            case "primary":
+                            case "primary": {
                                 return "hover:bg-blue-200 bg-blue-100 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-black border-black";
-                            default:
+                            }
+                            default: {
                                 return "";
+                            }
                         }
                     })()}`}
                 >
