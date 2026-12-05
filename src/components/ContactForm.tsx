@@ -7,7 +7,40 @@ interface ContactFormProps {
     url: string;
 }
 
-export default function ContactForm({ url }: ContactFormProps) {
+function isValidEmail(email: string): boolean {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
+    return emailRegex.test(email);
+}
+
+async function submitForm(
+    email: string,
+    message: string,
+    url: string,
+): Promise<void> {
+    if (!isValidEmail(email)) {
+        throw new Error("Invalid email");
+    }
+
+    const response = await fetch(url, {
+        body: JSON.stringify({
+            email,
+            message,
+            subject: `Automatic message from ${email}`,
+        }),
+        headers: {
+            "Content-Type": "application/json",
+        },
+        method: "POST",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to submit form");
+    }
+}
+
+export default function ContactForm({
+    url,
+}: ContactFormProps): React.JSX.Element {
     const [email, setEmail] = useState<string>(""),
         [message, setMessage] = useState<string>(""),
         [error, setError] = useState<Error | null>(null),
@@ -61,7 +94,7 @@ export default function ContactForm({ url }: ContactFormProps) {
             setStatus("typing");
         }, 5000);
 
-        return () => {
+        return (): void => {
             clearTimeout(timer);
         };
     }, [status, setStatus]);
@@ -113,35 +146,4 @@ export default function ContactForm({ url }: ContactFormProps) {
             </form>
         </div>
     );
-}
-
-async function submitForm(
-    email: string,
-    message: string,
-    url: string,
-): Promise<void> {
-    if (!isValidEmail(email)) {
-        throw new Error("Invalid email");
-    }
-
-    const response = await fetch(url, {
-        body: JSON.stringify({
-            email,
-            message,
-            subject: `Automatic message from ${email}`,
-        }),
-        headers: {
-            "Content-Type": "application/json",
-        },
-        method: "POST",
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to submit form");
-    }
-}
-
-function isValidEmail(email: string): boolean {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
-    return emailRegex.test(email);
 }

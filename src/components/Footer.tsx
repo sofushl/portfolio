@@ -10,7 +10,11 @@ interface FooterProps {
 
 const year = new Date().getFullYear();
 
-export default function Footer({ name, about, lists }: FooterProps) {
+export default function Footer({
+    name,
+    about,
+    lists,
+}: FooterProps): React.JSX.Element {
     return (
         <div className="grow flex flex-col">
             <div className="grow py-10" />

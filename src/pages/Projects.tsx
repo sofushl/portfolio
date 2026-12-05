@@ -33,7 +33,7 @@ const uniqueTags = [...seen.keys()]
     .sort((a, b) => a.length - b.length)
     .sort((a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0));
 
-export default function Projects() {
+export default function Projects(): React.JSX.Element {
     const [searchParams, setSearchParams] = useSearchParams(),
         [filter, setFilter] = useState<string | null>(
             searchParams.get("filter"),

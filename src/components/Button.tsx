@@ -7,8 +7,8 @@ export interface ButtonProps {
     active?: () => boolean;
 }
 
-const noop = (): void => undefined,
-    alwaysActive = (): boolean => true;
+const noop = (): void => undefined;
+const alwaysActive = (): boolean => true;
 
 export default function Button({
     text,
@@ -17,7 +17,7 @@ export default function Button({
     style = "primary",
     className = "",
     active = alwaysActive,
-}: ButtonProps) {
+}: ButtonProps): React.JSX.Element {
     const disabled = !active();
 
     return (
@@ -29,7 +29,7 @@ export default function Button({
                     type={type}
                     disabled={disabled}
                     onClick={onClick}
-                    className={`block p-2 rounded-lg cursor-pointer disabled:pointer-events-none disabled:opacity-60 ${className} ${(() => {
+                    className={`block p-2 rounded-lg cursor-pointer disabled:pointer-events-none disabled:opacity-60 ${className} ${((): string => {
                         switch (style) {
                             case "primary": {
                                 return "hover:bg-blue-200 bg-blue-100 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-black border-black";

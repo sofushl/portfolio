@@ -6,7 +6,11 @@ interface DropdownProps {
     onSelect: (value: string | null) => void;
 }
 
-export default function Dropdown({ display, values, onSelect }: DropdownProps) {
+export default function Dropdown({
+    display,
+    values,
+    onSelect,
+}: DropdownProps): React.JSX.Element {
     const [isOpen, setIsOpen] = useState(false),
         [currentValue, setCurrentValue] = useState("none"),
         toggleOpen = useCallback(() => {
@@ -32,6 +36,7 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
             <div className="flex-row">
                 <div className="grow" />
                 <button
+                    type="button"
                     onClick={toggleOpen}
                     className="rounded-lg cursor-pointer  hover:bg-blue-200 bg-blue-100 dark:bg-indigo-500 dark:hover:bg-indigo-400 border-black px-4 py-2"
                 >
@@ -42,6 +47,7 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
             {isOpen && (
                 <div className="absolute overflow-auto text-left mt-1 max-h-100 right-0 flex-col rounded-lg bg-blue-100 dark:bg-indigo-500 border-black shadow-lg">
                     <button
+                        type="button"
                         onClick={selectNone}
                         className="block rounded-lg  w-full px-4 py-2 hover:bg-blue-200 dark:hover:bg-indigo-400 "
                     >
@@ -49,6 +55,7 @@ export default function Dropdown({ display, values, onSelect }: DropdownProps) {
                     </button>
                     {values.map((v) => (
                         <button
+                            type="button"
                             key={v}
                             value={v}
                             onClick={selectItem}

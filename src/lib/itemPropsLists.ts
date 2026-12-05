@@ -1,6 +1,6 @@
 import type { ItemProps } from "../components/GridView.tsx";
 
-export const skillsList: ItemProps[] = [
+const skillsList: ItemProps[] = [
     {
         buttons: [
             {
@@ -63,7 +63,7 @@ export const skillsList: ItemProps[] = [
     },
 ];
 
-export const experienceList: ItemProps[] = [
+const experienceList: ItemProps[] = [
     {
         buttons: [
             { href: "https://www.nordicsemi.com/About-us", text: "Website" },
@@ -90,3 +90,5 @@ export const experienceList: ItemProps[] = [
         name: "Bølgeløypa Skolelaboratoriet, NTNU",
     },
 ];
+
+export { skillsList, experienceList };

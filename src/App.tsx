@@ -83,7 +83,7 @@ MSc Computer Science, NTNU Trondheim`,
     projectsElement = <Projects />,
     aboutElement = <About />;
 
-export default function App() {
+export default function App(): React.JSX.Element {
     return (
         <BrowserRouter>
             <div className="flex-col min-h-screen flex">

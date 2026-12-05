@@ -13,7 +13,7 @@ export default function ListGroup({
     heading,
     listClass,
     className,
-}: ListGroupProps) {
+}: ListGroupProps): React.JSX.Element {
     return (
         <div>
             {heading ? (

@@ -26,7 +26,7 @@ const featuredProjects: ItemProps[] = [
         name: "Portfolio page",
     },
 ];
-export default function Home() {
+export default function Home(): React.JSX.Element {
     return (
         <div className="flex flex-col gap-10">
             <div className="flex-1">

@@ -14,7 +14,19 @@ interface NavProps {
     right: LinkProps[];
 }
 
-export default function Navbar({ left, center, right }: NavProps) {
+function NavPart({ text, href, newtab }: LinkProps): React.JSX.Element {
+    return (
+        <div className="p-2">
+            <LinkEl text={text} href={href} newtab={newtab} button={false} />
+        </div>
+    );
+}
+
+export default function Navbar({
+    left,
+    center,
+    right,
+}: NavProps): React.JSX.Element {
     return (
         <nav className="border-b flex bg-white  border-slate-200  dark:bg-slate-900 dark:border-slate-800">
             <ul className="flex-1 flex flex-row justify-start">
@@ -48,13 +60,5 @@ export default function Navbar({ left, center, right }: NavProps) {
                 ))}
             </ul>
         </nav>
-    );
-}
-
-function NavPart({ text, href, newtab }: LinkProps) {
-    return (
-        <div className="p-2">
-            <LinkEl text={text} href={href} newtab={newtab} button={false} />
-        </div>
     );
 }

@@ -3,7 +3,7 @@ interface HeroProps {
     tagline: string;
 }
 
-export default function Hero({ name, tagline }: HeroProps) {
+export default function Hero({ name, tagline }: HeroProps): React.JSX.Element {
     return (
         <div className="flex flex-col items-center py-40">
             <h1 className="text-4xl font-bold">{name}</h1>

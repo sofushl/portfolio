@@ -12,7 +12,7 @@ export default function LinkEl({
     className = "",
     newtab = true,
     button = true,
-}: LinkElProps) {
+}: LinkElProps): React.JSX.Element {
     return (
         <a
             href={href}
