@@ -1,15 +1,15 @@
 {
     "name": "portfolio",
-    "private": true,
     "version": "0.0.0",
+    "private": true,
     "type": "module",
     "scripts": {
         "dev": "vite",
         "gen": "./scripts/fetch-projects.sh",
         "build": "tsrs --noEmit && vite build",
         "lint": "oxlint --type-aware --import-plugin --react-plugin -c .oxlintrc.json .",
-        "format": "oxfmt src",
-        "format:check": "oxfmt --check src",
+        "format": "oxfmt .",
+        "format:check": "oxfmt --check .",
         "preview": "vite preview",
         "prepare": "husky",
         "typecheck": "tsrs --noEmit"

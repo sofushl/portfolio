@@ -8,10 +8,7 @@
                 "href": "https://github.com/AbaCord/AbaCordium"
             }
         ],
-        "tags": [
-            "javascript",
-            "collaborative"
-        ],
+        "tags": ["javascript", "collaborative"],
         "rank": 65
     },
     {
@@ -27,10 +24,7 @@
                 "href": "https://github.com/nordicsemi/pc-nrfconnect-shared/tree/feat/artifactory-query-and-download-student/src/artifactory"
             }
         ],
-        "tags": [
-            "typescript",
-            "nordicsemiconductor"
-        ],
+        "tags": ["typescript", "nordicsemiconductor"],
         "rank": 15
     },
     {

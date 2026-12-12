@@ -65,18 +65,12 @@
         "oxc/no-optional-chaining": "off",
         "import/no-unassigned-import": "off",
         "react/button-has-type": "off",
-        "eslint/one-var": [
-            "warn",
-            "never"
-        ],
+        "eslint/one-var": ["warn", "never"],
         "unicorn/no-null": "off",
         "eslint/no-void": "off",
         "eslint/no-undefined": "off"
     },
-    "ignorePatterns": [
-        "dist",
-        "node_modules"
-    ],
+    "ignorePatterns": ["dist", "node_modules"],
     "env": {
         "browser": true
     }
