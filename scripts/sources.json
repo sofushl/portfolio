@@ -1,0 +1,6 @@
+{
+    "sources": [{ "kind": "user", "name": "sofushl" }],
+    "exclude": ["sofushl/sofushl"],
+    "include": ["abacord/abacordium", "abacord/abacorrodium"],
+    "skip_archived": true
+}

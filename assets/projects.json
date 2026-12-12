@@ -1,38 +1,26 @@
 [
     {
-        "name": "AbaCordium",
-        "description": "Discord bot developed in collaboration with my friend group at Computer Science studies",
-        "buttons": [
-            {
-                "text": "GitHub",
-                "href": "https://github.com/AbaCord/AbaCordium"
-            }
-        ],
-        "tags": ["javascript", "collaborative"],
-        "rank": 65
-    },
-    {
-        "name": "Artifactory Firmware client",
-        "description": "System built during Nordic Semiconductor internship, which queries and downloads firmware ",
-        "buttons": [
-            {
-                "text": "Website",
-                "href": "https://www.nordicsemi.com/Products/Development-tools/nrf-connect-for-desktop"
-            },
-            {
-                "text": "GitHub",
-                "href": "https://github.com/nordicsemi/pc-nrfconnect-shared/tree/feat/artifactory-query-and-download-student/src/artifactory"
-            }
-        ],
-        "tags": ["typescript", "nordicsemiconductor"],
-        "rank": 15
-    },
-    {
         "name": "aoc2026",
         "rank": 70
     },
     {
         "name": "Python-collection",
         "rank": 40
+    },
+    {
+        "name": "Artifactory Firmware client",
+        "description": "System built during Nordic Semiconductor internship, which queries and downloads firmware ",
+        "buttons": [
+            {
+                "text": "GitHub",
+                "href": "https://github.com/nordicsemi/pc-nrfconnect-shared/tree/feat/artifactory-query-and-download-student/src/artifactory"
+            },
+            {
+                "text": "Website",
+                "href": "https://www.nordicsemi.com/Products/Development-tools/nrf-connect-for-desktop"
+            }
+        ],
+        "tags": ["typescript", "nordicsemiconductor"],
+        "rank": 15
     }
 ]
