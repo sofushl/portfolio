@@ -3,29 +3,27 @@ import { useCallback, useState } from "react";
 interface DropdownProps {
     display: string;
     values: string[];
+    value: string | null;
     onSelect: (value: string | null) => void;
 }
 
 export default function Dropdown({
     display,
     values,
+    value,
     onSelect,
 }: DropdownProps): React.JSX.Element {
     const [isOpen, setIsOpen] = useState(false);
-    const [currentValue, setCurrentValue] = useState("none");
     const toggleOpen = useCallback(() => {
         setIsOpen((prev) => !prev);
     }, []);
     const selectNone = useCallback(() => {
-        setCurrentValue("");
         onSelect(null);
         setIsOpen(false);
     }, [onSelect]);
     const selectItem = useCallback(
         (e: React.MouseEvent<HTMLButtonElement>) => {
-            const v = e.currentTarget.value;
-            setCurrentValue(v);
-            onSelect(v);
+            onSelect(e.currentTarget.value);
             setIsOpen(false);
         },
         [onSelect],
@@ -38,9 +36,10 @@ export default function Dropdown({
                 <button
                     type="button"
                     onClick={toggleOpen}
+                    aria-expanded={isOpen}
                     className="rounded-lg cursor-pointer  hover:bg-blue-200 bg-blue-100 dark:bg-indigo-500 dark:hover:bg-indigo-400 border-black px-4 py-2"
                 >
-                    {values.includes(currentValue) ? currentValue : display}
+                    {value !== null && values.includes(value) ? value : display}
                 </button>
             </div>
 

@@ -3,7 +3,7 @@ import type { ItemProps } from "../components/GridView.tsx";
 import Hero from "../components/Hero.tsx";
 import staticProjectsData from "../../assets/projects.json";
 import genProjectsData from "../../assets/generated/projects.json";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import Dropdown from "../components/Dropdown.tsx";
 import { useSearchParams } from "react-router-dom";
 
@@ -14,39 +14,32 @@ for (const p of [...generated, ...overrides]) {
     byName.set(p.name, { ...byName.get(p.name), ...p });
 }
 const projects = [...byName.values()];
-const seen = new Map<string, number>();
-projects
-    .flatMap((p) => p.tags ?? [])
-    .forEach((tag) => {
-        const key = tag.toLowerCase();
-        seen.set(key, (seen.get(key) ?? 0) + 1);
-    });
 
-const uniqueTags = [...seen.keys()]
-    .filter((t) => {
-        const val = seen.get(t);
-        if (val) {
-            return val > 1;
-        }
-        return false;
-    })
-    .sort((a, b) => a.length - b.length)
-    .sort((a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0));
+const tagCounts = new Map<string, number>();
+for (const tag of projects.flatMap((p) => p.tags ?? [])) {
+    const key = tag.toLowerCase();
+    tagCounts.set(key, (tagCounts.get(key) ?? 0) + 1);
+}
+
+const uniqueTags = [...tagCounts.entries()]
+    .filter(([, count]) => count > 1)
+    .toSorted(
+        ([aTag, aCount], [bTag, bCount]) =>
+            bCount - aCount || aTag.length - bTag.length,
+    )
+    .map(([tag]) => tag);
 
 export default function Projects(): React.JSX.Element {
     const [searchParams, setSearchParams] = useSearchParams();
-    const [filter, setFilter] = useState<string | null>(
-        searchParams.get("filter"),
-    );
+    const filter = searchParams.get("filter")?.toLowerCase() ?? null;
+
     const handleSelect = useCallback(
-        (param: string | null) => {
-            setFilter(param);
-            if (param) {
-                setSearchParams(`filter=${param}`);
-            }
+        (param: string | null): void => {
+            setSearchParams(param === null ? {} : { filter: param });
         },
-        [setSearchParams, setFilter],
+        [setSearchParams],
     );
+
     const filtered = useMemo(
         () =>
             projects.filter((p) => filter === null || p.tags?.includes(filter)),
@@ -60,11 +53,11 @@ export default function Projects(): React.JSX.Element {
             </div>
             <div className="flex-1">
                 <div className="flex pb-4 px-10">
-                    {" "}
-                    <div className="grow" />{" "}
+                    <div className="grow" />
                     <Dropdown
                         display="Filter"
                         values={uniqueTags}
+                        value={filter}
                         onSelect={handleSelect}
                     />
                 </div>
