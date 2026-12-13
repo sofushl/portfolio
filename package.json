@@ -24,17 +24,16 @@
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",
         "@eslint/js": "^10.0.1",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.1",
         "globals": "^17.15.0",
         "husky": "^9.1.7",
-        "oxfmt": "^0.81.0",
-        "oxlint": "^1.96.0",
-        "oxlint-tsgolint": "^7.0.2009",
-        "tsrs": "7.1.0-beta.tsrs9",
-        "vite": "^8.4.1"
+        "oxfmt": "^0.82.0",
+        "oxlint": "^1.97.0",
+        "tsrs": "7.1.0-rc.4",
+        "vite": "^8.4.2"
     },
     "commitlint": {
         "rules": {
