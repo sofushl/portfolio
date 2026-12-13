@@ -1,4 +1,4 @@
-import ReactDOM from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 import { StrictMode } from "react";
@@ -9,7 +9,7 @@ if (!container) {
     throw new Error("Root element not found");
 }
 
-const root = ReactDOM.createRoot(container);
+const root = createRoot(container);
 
 root.render(
     <StrictMode>

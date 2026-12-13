@@ -23,7 +23,7 @@
         "noUnusedParameters": true,
         "strict": true,
         "target": "ES2023",
-        "types": ["vite/client", "node"],
+        "types": ["vite/client"],
         "verbatimModuleSyntax": true
     },
     "include": ["src", "vite.config.ts"]
