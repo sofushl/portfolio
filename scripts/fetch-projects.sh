@@ -38,7 +38,7 @@ mapfile -t includes < <(jq -r '.include[]?' "$config")
     | unique_by(.full_name)
     | map(select(($skipArchived and .archived) | not))
     | map(select((.full_name as $f | $exclude | index($f)) | not))
-    | (map(.size) | max + 1 | log) as $max
+    | (map(.size) | max | (. + 1 | log) | if . == 0 then 1 else . end) as $max
     | map({
         name,
         description: (.description // ""),
