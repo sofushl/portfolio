@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import ContactForm from "../components/ContactForm";
 import GridView from "../components/GridView.tsx";
 import Hero from "../components/Hero";
-import LinkEl from "../components/LinkEl";
 import { skillsList } from "../lib/itemPropsLists.ts";
 
 export default function About(): ReactNode {
@@ -25,16 +24,6 @@ export default function About(): ReactNode {
                 </div>
                 <div className="pr-10 flex flex-col">
                     <ContactForm url="/email" />
-                    <div className="p-10" />
-                    <div className="flex ">
-                        <LinkEl
-                            text="Email directly"
-                            href="mailto:sofushl.proton.me"
-                            newtab
-                            button
-                        />
-                        <div />
-                    </div>
                 </div>
             </div>
         </>
