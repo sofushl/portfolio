@@ -18,5 +18,5 @@
     "embeddedLanguageFormatting": "auto",
     "singleAttributePerLine": false,
     "sortPackageJson": true,
-    "ignorePatterns": []
+    "ignorePatterns": ["assets/generated"]
 }

@@ -12,6 +12,7 @@
         "format:check": "oxfmt --check .",
         "preview": "vite preview",
         "prepare": "husky",
+        "postinstall": "mkdir -p assets/generated && ([ -f assets/generated/projects.json ] || echo '[]' > assets/generated/projects.json)",
         "typecheck": "tsrs --noEmit"
     },
     "dependencies": {
