@@ -22,7 +22,7 @@ export default function GridView({
     return (
         <div className={`grid ${gridCols} gap-6 ${padding}`}>
             {items
-                .sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0))
+                .toSorted((a, b) => (b.rank ?? 0) - (a.rank ?? 0))
                 .map((i) => (
                     <div
                         key={i.name}
