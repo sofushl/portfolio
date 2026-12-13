@@ -54,6 +54,7 @@ function useContactSubmit({
     const handleSubmit = useCallback(
         async (e: React.SubmitEvent<HTMLFormElement>) => {
             e.preventDefault();
+            setError(null);
             setStatus("submitting");
             try {
                 await submitForm(email, message, url);
@@ -136,6 +137,9 @@ export default function ContactForm({
                 <div className="flex flex-row grow w-full">
                     <div className="bg-indigo-400 rounded-l-lg p-3" />
                     <input
+                        type="email"
+                        name="email"
+                        aria-label="Your email"
                         value={email}
                         onChange={handleInputChange}
                         disabled={status === "submitting"}
@@ -147,6 +151,8 @@ export default function ContactForm({
                     <div className="bg-indigo-400 rounded-l-lg p-3" />
 
                     <textarea
+                        name="message"
+                        aria-label="Your message"
                         value={message}
                         onChange={handleTextAreaChange}
                         disabled={status === "submitting"}
