@@ -24,14 +24,14 @@ export default function ListGroup({
             {items.length === 0 && <p>No items found</p>}
             <ul className={className ?? "flex flex-col"}>
                 {items.map((item) => (
-                    <div key={item.text} className={`p-1 ${listClass ?? ""}`}>
+                    <li key={item.text} className={`p-1 ${listClass ?? ""}`}>
                         <LinkEl
                             text={item.text}
                             href={item.href}
                             button={item.button}
                             newtab={item.newtab}
                         />
-                    </div>
+                    </li>
                 ))}
             </ul>
         </div>

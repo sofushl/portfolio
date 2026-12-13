@@ -12,8 +12,8 @@ export default function NavPart({
     newtab,
 }: LinkProps): React.JSX.Element {
     return (
-        <div className="p-2">
+        <li className="p-2">
             <LinkEl text={text} href={href} newtab={newtab} button={false} />
-        </div>
+        </li>
     );
 }
